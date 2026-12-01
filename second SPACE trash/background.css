@@ -1,0 +1,179 @@
+/* ---------- SPACE BACKGROUND (CSS stars, no image) ---------- */
+body {
+  margin: 0;
+  color: #e6e6e6;
+  font-family: 'Open Sans', Arial, sans-serif;
+  background-color: #000;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #ddd, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 230px 190px, #bbb, transparent),
+    radial-gradient(2px 2px at 300px 90px, #fff, transparent);
+  background-size: 340px 240px;
+  background-attachment: fixed;
+}
+
+h1, .byline, .scroll-hint, #compare, .obj span { font-family: 'IBM Plex Mono', monospace; }
+
+/* ---------- HERO ---------- */
+.hero { min-height: 100vh; padding: 10vh 6vw; text-align: center; box-sizing: border-box; }
+.hero-img { width: 100%; max-width: 900px; }
+.hero h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 30px 0 10px; }
+.dek { font-size: 1.2rem; color: #4AF6C3; }
+.byline { color: #aaa; }
+.scroll-hint { margin-top: 8vh; color: #FB8B1E; animation: bob 1.5s infinite; }
+@keyframes bob { 50% { transform: translateY(8px); } }
+
+/* ---------- SCROLLY ---------- */
+.scrolly { position: relative; }
+
+.graphic {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  --scale: 1; --x: 0vw; --y: 20vh;
+}
+
+#debris {
+  position: absolute;
+  left: calc(50% + var(--x));
+  top: var(--y);
+  font-size: 24px;
+  transform: translate(-50%, -50%) scale(var(--scale));
+  transition: transform 1s ease, left 1.2s ease, top 1.2s ease;
+  filter: drop-shadow(0 0 6px #FB8B1E);
+  z-index: 3;
+}
+
+.obj {
+  position: absolute;
+  font-size: 48px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .6s;
+  text-align: center;
+}
+.obj span { display: block; font-size: 12px; color: #4AF6C3; }
+.obj.show { opacity: 1; }
+
+#compare {
+  position: absolute;
+  bottom: 6vh; left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  color: #FB8B1E;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.steps { position: relative; margin-top: -100vh; z-index: 5; }
+.step { min-height: 100vh; display: flex; align-items: center; }
+.card {
+  max-width: 360px;
+  margin: 0 6vw;
+  padding: 18px 22px;
+  background: rgba(0, 0, 0, .8);
+  border-left: 3px solid #FB8B1E;
+  opacity: .35;
+  transition: opacity .4s;
+}
+.step.active .card { opacity: 1; }
+.step:last-child { min-height: 150vh; }
+.card-img { width: 100%; margin-bottom: 10px; border: 2px solid #FB8B1E; }
+
+/* ---------- CRASH ---------- */
+.flash, .frags i { position: absolute; left: 50%; top: 55%; opacity: 0; pointer-events: none; }
+.flash { inset: 0; left: 0; top: 0; background: #fff; z-index: 4; }
+.frags i { color: #FB8B1E; font-style: normal; font-size: 20px; z-index: 4; }
+
+.crash { animation: shake .5s 2; }
+.crash .flash { animation: flash .6s; }
+.crash #debris { transform: translate(-50%, -50%) scale(0); }
+.crash .frags i { animation: burst 1.4s ease-out forwards; }
+
+@keyframes shake {
+  20% { transform: translate(-10px, 6px); } 40% { transform: translate(8px, -8px); }
+  60% { transform: translate(-6px, -4px); } 80% { transform: translate(6px, 8px); }
+}
+@keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes burst {
+  0%   { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: .8; transform: translate(var(--dx), var(--dy)) rotate(540deg); }
+}
+
+/* ---------- STORY AFTER THE CRASH ---------- */
+.story { max-width: 680px; margin: 0 auto; padding: 10vh 16px; font-size: 1.1rem; line-height: 1.7; }
+.story figure { margin: 40px 0; }
+.story img { width: 100%; }
+figcaption { font-size: .85rem; color: #4AF6C3; }
+figcaption em { font-style: italic; color: #aaa; }
+.story iframe { width: 100%; border: none; margin: 30px 0; }
+footer { text-align: center; padding: 30px; border-top: 1px solid #FB8B1E; color: #4AF6C3; }
+
+/* ---------- SIDE PHOTOS ---------- */
+.story figure.float-right,
+.story figure.float-left { width: 40%; margin-top: 8px; margin-bottom: 20px; }
+.story figure.float-right { float: right; margin-left: 28px; margin-right: 0; }
+.story figure.float-left  { float: left;  margin-right: 28px; margin-left: 0; }
+
+@media (min-width: 1000px) {
+  .story figure.float-right { margin-right: -120px; }
+  .story figure.float-left  { margin-left: -120px; }
+}
+
+.story iframe, footer { clear: both; }
+
+/* ---------- PHONES ---------- */
+@media (max-width: 700px) {
+  .card { margin: 0 16px; max-width: none; }
+  .obj { font-size: 36px; }
+  .story figure.float-right,
+  .story figure.float-left { float: none; width: 100%; margin: 30px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- PHOTOS FLOATING IN SPACE ---------- */
+.story figure.float-right,
+.story figure.float-left {
+  animation: drift 7s ease-in-out infinite;
+}
+.story figure.float-left { animation-duration: 9s; animation-delay: -3s; } /* out of sync */
+
+.story figure.float-right img,
+.story figure.float-left img {
+  border-radius: 4px;
+  box-shadow: 0 0 25px rgba(74, 246, 195, .25),   /* soft teal glow */
+              0 20px 40px rgba(0, 0, 0, .9);      /* depth shadow */
+}
+
+@keyframes drift {
+  0%   { transform: translateY(0)     rotate(-1.5deg); }
+  50%  { transform: translateY(-14px) rotate(1.5deg); }
+  100% { transform: translateY(0)     rotate(-1.5deg); }
+}
+
+/* on phones, keep them still so the page reads easily */
+@media (max-width: 700px) {
+  .story figure.float-right,
+  .story figure.float-left { animation: none; }
+}
+
+/* ---------- PHOTOS OUT IN THE MARGINS (wide screens) ---------- */
+@media (min-width: 1300px) {
+  .story figure.float-right,
+  .story figure.float-left {
+    width: 280px;
+    margin-top: 0;
+  }
+  .story figure.float-right { margin-right: -320px; margin-left: 0; }
+  .story figure.float-left  { margin-left: -320px;  margin-right: 0; }
+}
+
+/* ---------- LESS CRAMPED TEXT ---------- */
+.story { line-height: 1.8; }
+.story p { margin-bottom: 1.6em; }

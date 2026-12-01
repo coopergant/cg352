@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Junk</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Open+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="background.css">
+</head>
+<body>
+
+  <!----- HERO ----->
+  <header class="hero">
+    <img class="hero-img" src="CORGI.png" alt="We got a serious problem. Just look up.">
+    <h1>There's a speeding mass of space junk orbiting Earth</h1>
+    <p class="dek">And it keeps growing. Here's how big the problem is, measured in UMD.</p>
+    <p class="byline">By Cooper Gant | Dec 2026 </p>
+    <p class="scroll-hint">scroll ↓</p>
+  </header>
+
+  <!----- SCROLLYTELLING ----->
+  <section class="scrolly">
+
+    <!-- the graphic that stays on screen -->
+    <div class="graphic">
+      <div class="obj" id="iss"     style="left:65%; top:30%;">🛰️<span>Space station</span></div>
+      <div class="obj" id="hubble"  style="left:30%; top:45%;">🔭<span>Hubble</span></div>
+      <div class="obj" id="weather" style="left:70%; top:60%;">📡<span>Weather satellite</span></div>
+      <div class="obj" id="gps"     style="left:25%; top:70%;">📱<span>Phone / GPS satellite</span></div>
+      <div class="obj" id="iridium" style="left:50%; top:55%;">🛰️<span>Iridium 33</span></div>
+
+      <div id="debris">🔩</div>
+
+      <!-- fragments that fly out on the crash -->
+      <div class="frags">
+        <i style="--dx:-30vw; --dy:-20vh">▪</i><i style="--dx:25vw; --dy:-25vh">▪</i>
+        <i style="--dx:-20vw; --dy:20vh">▪</i><i style="--dx:35vw; --dy:15vh">▪</i>
+        <i style="--dx:0vw; --dy:-35vh">▪</i><i style="--dx:-40vw; --dy:0vh">▪</i>
+        <i style="--dx:40vw; --dy:-5vh">▪</i><i style="--dx:5vw; --dy:30vh">▪</i>
+      </div>
+
+      <div class="flash"></div>
+      <p id="compare"></p>
+    </div>
+
+    <!-- the text cards that scroll past -->
+    <div class="steps">
+      <!-- data-scale = size, data-x / data-y = position, data-show = which object appears -->
+      <div class="step" data-scale="1" data-x="0" data-y="20" data-show=""
+           data-label="1 CubeSat ≈ 4-inch cube (EDIT: UMD comparison)">
+        <div class="card"><p>It starts small. A CubeSat is a 4-inch cube, and some are as small as a poker chip.</p></div>
+      </div>
+
+      <div class="step" data-scale="2" data-x="-8" data-y="30" data-show="iss"
+           data-label="104 satellites ≈ EDIT: a full lecture hall">
+        <div class="card"><p>In 2017, a single rocket from India flung 104 small satellites into orbit at once.</p></div>
+      </div>
+
+<div class="step" data-scale="3.5" data-x="10" data-y="42" data-show="hubble"
+     data-label="1 cm pellet ≈ the punch of 1⅓ bronze Testudos at 60 mph">
+  <div class="card">
+    <img class="card-img" src="firstcleartestudo.png" alt="The bronze Testudo statue at the University of Maryland">
+    <p>Even a 1-centimeter pellet at orbital speed hits like a 400-pound safe moving at 60 mph. Testudo's bronze shell alone weighs about 300 pounds.</p>
+  </div>
+</div>
+
+      <div class="step" data-scale="5" data-x="-10" data-y="55" data-show="weather"
+           data-label="23,000 objects ≈ half of SECU Stadium's ~51,800 seats">
+        <div class="card"><p>The U.S. Air Force tracks about 23,000 objects the size of a baseball or bigger.</p></div>
+      </div>
+
+      <div class="step" data-scale="7" data-x="10" data-y="62" data-show="gps"
+           data-label="Millions ≈ EDIT: every Terp ever, many times over">
+        <div class="card"><p>Experts say there may be millions more pieces too small to track.</p></div>
+      </div>
+
+      <div class="step" data-scale="8" data-x="0" data-y="55" data-show="iridium" data-crash="true"
+           data-label="1 crash → 2,300 pieces of shrapnel">
+        <div class="card"><p>In 2009, a dead Russian satellite slammed into an Iridium satellite at about 26,000 mph.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!----- STORY AFTER THE CRASH ----->
+  <main class="story">
+    <p>These swarms of small satellites—hard to track and hard to dodge—increase the risk of collision for the world’s vital communication, navigation and defense satellites. Within a few years there might be another 20,000 or so small craft launched into a narrow band of space around Earth, more than 10 times the number of all working satellites in orbit today. <br> <br> The growth is spurred by advances in miniaturization, low-cost electronics and rocketry. Companies, space agencies, universities and even elementary-school students are jockeying for position. The traffic jam heightens the hazards of junk encircling Earth. The U.S. Air Force tracks 23,000 objects in orbit the size of a baseball or larger—most of it derelict rocket parts, decommissioned spacecraft or wreckage. Aerospace experts said there may be millions more hazardous splinters too small to track.
+</p>
+<br>
+  <figure>
+  <img src="mini-space-trash.jpg" alt="Two small satellites: the Uwe 3 in a German lab and a Sprite spacecraft at Cornell">
+  <figcaption>A 'Uwe 3' small satellite in a testing laboratory at Wuerzburg University in Germany; a Sprite spacecraft at Cornell University in Ithaca, N.Y. <em>Photos: David Ebener/DPA/ZUMA PRESS; Brett Carlsen for The Wall Street Journal</em></figcaption>
+</figure>
+<p>At risk are the international space station, the Hubble Space Telescope and hundreds of satellites used for communications, national security, weather forecasting and navigation. The Satellite Industry Association estimates that about $127 billion in annual revenue from satellite services is vulnerable.
+  
+  <!----- chip image ----->
+<figure class="float-right">
+  <img src="microchip.jpg" alt="The tiny computer chip that runs the Uwe 3 small satellite">
+  <figcaption>The tiny computer chip serving as the brains behind the 'Uwe 3' project. <em>Photo: Brett Carlsen for The Wall Street Journal</em></figcaption>
+</figure>
+
+Traveling at orbital speeds up to 17,000 miles an hour, even an aluminum pellet 1-centimeter wide packs the kinetic equivalent of a 400-pound safe moving at 60 miles an hour.
+<br><br>
+Last year, a scrap barely bigger than a grain of salt blew a hole in the European Space Agency’s Sentinel 1-B satellite, knocking off five pieces that narrowly missed a nearby satellite. In June, something jolted the AMC9 telecommunications satellite, owned by Luxembourg-based SES, disrupting data and broadcast services over the U.S. and Mexico.
+<br><br>
+
+“This is the first time this has happened to us,” said Markus Payer, vice president for corporate communications at SES, which operates 65 satellites. Company engineers re-established control of the crippled craft and hope to park it in a “graveyard” orbit where it won’t threaten other spacecraft. The incident is costing SES about $23 million in lost revenues this year and another $44 million in the value of the spacecraft itself.</p>
+
+    <iframe src="https://datawrapper.dwcdn.net/URf1p/" title="Chart 1" scrolling="no" height="450"></iframe>
+    <p>Unchecked, the growing debris in orbit “might make some regions of space unusable in the future, and that would impact everybody—everybody who uses a mobile phone, who gets television, who relies on weather forecasts,” said Holger Krag, head of the European Space Agency’s Space Debris Office.
+<br><br>
+Satellite operations generally are governed by a patchwork of voluntary guidelines, treaties, domestic policies and laws designed for an earlier era of spaceflight. In the U.S., responsibility is spread over several federal agencies.
+<br><br>
+Among other issues, European space officials and aerospace executives worry that customary practices guiding the distance between satellites or how quickly they should be removed from orbit when missions are done aren’t adequate and are often ignored.
+<br><br>
+
+“International treaties on space were developed 30 years ago, and they weren’t considering the types of constellations and uses of space we are seeing in the near future,” said Greg Wyler, CEO of OneWeb, which starting in April plans to launch a $2 billion constellation of 882 small satellites for broadband internet services. “There needs to be an update of those rules.”
+<br>
+
+<!----- break for img ----->
+<figure class="float-left">
+  <img src="debris-shield.jpg" alt="A debris shield drifting away from the International Space Station">
+  <figcaption>Astronauts dropped a five-foot-wide debris shield while working outside the International Space Station this year — one of 100 that armor the $100 billion orbiting laboratory. <em>Photo: NASA</em></figcaption>
+</figure>
+
+
+<p>Access to space has never been easier, due to the innovations of small satellites that range from the size of a washing machine to as small as a poker chip, compared with more traditional satellites that are often taller than a double-decker bus and weigh several tons.
+<br><br>
+The most popular type is called a CubeSat, which is based on a student-created standardized design and typically costs a fraction of larger systems—as little as $40,000 each compared with an average of $97 million or so for larger, custom-built satellites. At their simplest, CubeSats are 4-inch cubes that can be stacked like Legos into various configurations.
+<br><br>
+“CubeSats are so appealing because they are a kit, essentially,” said aerospace industry analyst Carissa Bryce Christensen, CEO of the consulting firm Bryce Space & Technology in Alexandria, Va. “You are not having to design everything yourself.”
+<br><br>
+Each tiny spacecraft is built to perform a single dedicated task, such as gathering weather data, tracking aircraft, monitoring factory activity or conducting science experiments that require low gravity. Experimental networks of these small satellites can also coordinate their actions, respond to events and collect data autonomously across a broad area.
+</p>
+
+<iframe src="https://datawrapper.dwcdn.net/VwNKZ/" title="Chart 3" scrolling="no" height="450"></iframe>
+
+<p>They usually hitchhike into low orbit—200 to 1,200 miles above the Earth’s surface—on rockets launched by space agencies, including the National Aeronautics and Space Administration, and private companies, such as SpaceX, that have spare room. They are often stacked on racks to be deployed from the international space station, like shells ejected from a pump-action shotgun. NanoRacks LLC, a leading launcher of CubeSats, based in Webster, Texas, has deployed 182 CubeSats from the space station.
+
+  <figure class="float-left">
+  <img src="cislunar.jpg" alt="Cornell University's Cislunar Explorer CubeSat">
+  <figcaption>Cornell University's Cislunar Explorer, which NASA plans to launch to the Moon in 2019, is one example of how almost anyone can build a tiny CubeSat satellite from off-the-shelf parts. <em>Photo: Brett Carlsen for The Wall Street Journal</em></figcaption>
+</figure>
+
+Other relatively compact satellites, each weighing a few hundred pounds, are also proliferating. In the next five years 11 aerospace companies plan orbital networks encompassing 18,000 small communications satellites, according to federal filings, representing about $175 billion worth of satellite manufacturing and launch services. More launches are expected from universities and researchers.
+<br><br>
+“We never expected the market to grow so quickly,” said NanoRacks CEO Jeffrey Manber. His company is now exploring ways to use 3-D printing technology and robotics to manufacture CubeSats in orbit. So is the European Space Agency.</p>
+
+<iframe src="https://datawrapper.dwcdn.net/X99ag/" title="Chart 4" scrolling="no" height="450"></iframe>
+
+   <p>At least 35 companies are working on new launch systems to speed CubeSats into space, according to the Paris-based marketing research company Euroconsult Group.
+
+    <figure class="float-right">
+  <img src="phd.jpg" alt="Kyle Doyle, project manager of Cornell's Cislunar Explorer">
+  <figcaption>Kyle Doyle, a Ph.D. student and project manager of the Cislunar project. <em>Photo: Brett Carlsen for The Wall Street Journal</em></figcaption>
+</figure>
+
+Some aerospace experts are concerned that, despite their advantages, CubeSats may be little more than rocks in space. They too often malfunction, are too small to track easily and usually have no propulsion system to allow them to steer clear of other spacecraft, critics said.
+<br><br>
+
+Generally, a CubeSat maintains the speed and orbit of the rocket that released it. At lower altitudes, small amounts of wind and resistance can push the devices off course. (At very high altitudes, well beyond the reach of the atmosphere, a satellite might stay on the same course for thousands of years.)
+<br><br>
+
+The lack of maneuverability makes CubeSats a “huge problem,” said aerospace engineering professor John Crassidis at the University of Buffalo Nanosatellite Laboratory.
+<br><br>
+
+
+
+Out of more than 244 CubeSats and other small satellites launched from 2000 through 2015, only one in four completed its mission, according to a recent survey by Michael Swartwout of Saint Louis University. Nearly a third of them were dead on arrival in orbit.
+<br><br>
+
+This summer, nine CubeSats belonging to commercial and university teams malfunctioned in orbit and now don’t respond to commands.
+<br><br>
+
+Many proponents of CubeSats said their tiny spacecraft orbit at such low altitudes that they clean up after themselves by harmlessly burning up in the atmosphere within a few months or years. As a satellite slows, it drops lower and lower, encountering stronger headwinds that create greater friction and heat, until it finally catches fire or vaporizes.
+.</p>
+ <!----- break for img ----->
+   <figure class="float-left">
+  <img src="lost-bag.jpg" alt="Astronaut Heide Stefanyshyn-Piper's tool bag floating away into space">
+  <figcaption>Astronaut Heide Stefanyshyn-Piper accidentally dropped her 30-pound tool bag in November 2008 after a grease dispenser inside it went off. The $100,000 bag, containing two grease dispensers, a putty knife and cloth mitts, was one of the largest items ever lost by a spacewalker. <em>Photo: NASA TV/EPA/Shutterstock</em></figcaption>
+</figure>
+
+The largest commercial network of small satellites currently belongs to Planet, an imaging company based in San Francisco, which operates a fleet of 178 CubeSats and 12 other small satellites, and plans to launch an additional four CubeSats and six small satellites in October. Planet said it relies on the natural tendency of a satellite to burn up in the atmosphere to dispose of spacecraft that have outlived their usefulness.
+<br><br>
+Among this summer’s missing CubeSats is one deployed by Planet in July. It never reached its intended orbit and so far can’t be located. The company said it was gathering information to find out what happened.
+<br><br>
+
+About a third of the satellites in low Earth orbit don’t drop out of space as expected when their mission is done, an international space debris working group reported earlier this year. One of every five CubeSats launched between 2003 and 2014 was in violation of international guidelines calling for satellites to de-orbit safely when their mission is over, according to a separate NASA study.
+<br><br>
+</p>
+
+<p> 
+Military and commercial radar monitors often can’t tell where all these small satellites are at any given time. “The number of satellites ride-sharing on a single rocket overwhelms the current process,” said Daniel Ceperley, CEO of LeoLabs Inc., which is building a global network of six radars for commercial space tracking and collision warning. The Air Force “historically takes a month to sort out where all the CubeSats are.”
+<br><br>
+Satellite analyst Hugh Lewis at the U.K.’s University of Southampton and his colleagues studied orbital data collected from 2005 through 2014 by the Center for Space Standards & Innovation, a subsidiary of Analytical Graphics Inc., which issues collision alerts to commercial satellite operators. Combing through data on thousands of orbiting objects, Dr. Lewis identified 163 CubeSats and then reconstructed their travels.
+<br><br>
+
+Taken together, the tiny craft passed within 3 miles of other objects more than 360,000 times, with a margin of error of plus or minus a mile or so, in orbits where impacts would deliver the energy roughly equivalent to an exploding hand grenade.
+<br><br>
+
+“Any failures will cause problems,” said Dr. Lewis. “They are left to drift in an orbit that is used very heavily.”
+
+ <!----- break for img ----->
+  <figure class="float-right">
+  <img src="frozen-bottle.jpg" alt="A frozen bottle of urine floating in space">
+  <figcaption>A frozen bottle of urine in space. For many years, astronauts just threw it out into space. Nowadays, NASA uses technology to turn it into drinking water. <br> <em>Photo: NASA</em></figcaption>
+</figure>
+
+The traffic-management problems could be multiplied by the thousands of small satellites proposed by SpaceX and other companies in filings with the Federal Communications Commission. These satellites, while still on the drawing board, will likely be large enough to carry propulsion systems and fuel to help steer clear of trouble, aerospace analyst Brian Weeden at the Secure World Foundation in Washington, D.C., said.
+<br><br>
+Their sheer numbers, though, raise the risks of accidental collisions and growing space debris, Dr. Weeden and several other experts said.
+<br><br>
+</p>
+
+<p> SpaceX, for instance, is seeking the FCC’s permission to orbit almost 12,000 small satellites arranged in two global networks in low Earth orbits to provide internet service. A spokesman for SpaceX declined to comment on how it would handle potential collisions or debris.
+<br><br>
+In a letter in April to the FCC Satellite Division, SpaceX counsel William Wiltshire told regulators, “In the unlikely event of a failed satellite, that satellite would merely become another piece of debris and be treated no differently for collision-avoidance screening and risk assessment than any other piece of trackable debris.”
+<br><br>
+As the number of satellites soars, federal and congressional space experts have urged that the Federal Aviation Administration take a larger role in managing commercial space traffic. Among other things, that would relieve the Defense Department of its current role in monitoring nonmilitary orbital operations and providing collision warnings.
+<br><br>
+
+Any change, though, would require congressional approval and $100 million or so in new funding for the aviation agency—neither of which seems likely soon.
+<br><br>
+
+The United Nations Committee on the Peaceful Uses of Outer Space has debated new guidelines on orbital debris since 2004, but the member states haven’t come to an agreement.
+<br><br>
+
+<!---- break for img ----->
+<figure>
+  <img src="floating-astronaut.jpg" alt="Astronaut Edward White floating outside the Gemini 4 capsule">
+  <figcaption>The first American astronaut to walk in space, Edward White, lost his grip on a glove during an extra-vehicular activity on the 1965 Gemini 4 flight. It stayed in orbit for about a month before burning up in Earth's atmosphere. <em>Photo: Jim McDivitt for NASA</em></figcaption>
+</figure>
+
+In the meantime, NASA expects to launch a space debris sensor in November to gather more data. “We do realize we are behind the curve,” said Jer Chyi Liou, chief scientist at NASA’s Orbital Debris Program Office at the Johnson Space Center in Houston, Texas.
+<br><br>
+
+In 2024, the European Space Agency hopes to test a satellite designed to grab and remove defunct spacecraft.
+<br><br>
+
+In late June, an Italian company called D-Orbit LLC, funded partly by a Kickstarter campaign, launched a small CubeSat equipped with a special motor to knock itself out of orbit and burn up in the atmosphere. If it works, they expect to sell the device to other satellite developers. Five other groups launched CubeSats in July to test other de-orbiting techniques for small satellites, experimenting with sails that catch the thin air of the upper atmosphere and drag down a spent satellite into a zone where it will disintegrate.
+<br><br>
+
+An aerospace company based in Singapore called Astroscale expects to begin testing a debris-removal satellite in 2019 that can dock with junk and push it out of orbit. “The goal is to de-orbit or re-orbit spacecraft that have lost the functionality to do it themselves,” said Astroscale engineer Kohei Fujimoto.
+<br><br>
+
+No company has more direct experience with the hazards of space junk than Iridium Communications Inc., which operates a network of 66 large communications satellites in an orbit about 480 miles above Earth to link up satellite phones and data systems. When launched in 1997, the network was the world’s biggest deployment of low-Earth-orbit satellites.
+ </p>
+
+<p>In 2009, an abandoned Russian military communications satellite slammed into an Iridium satellite, with a closing speed of about 26,000 miles an hour.
+
+ <!----- break for img ----->
+ <figure class="float-right">
+  <img src="desch.jpg" alt="Iridium CEO Matt Desch talking with flight controllers in the company's mission control center">
+  <figcaption>Matt Desch, Iridium's chief executive officer, talks with flight controller Chris Freeman, mission operations director Chris Jones and mission director James Goode in the mission control center at the Iridium offices in Leesburg, Va. As the company launches new satellites to replace its aging fleet, its original satellites are being carefully de-orbited to burn up in the atmosphere. <em>Photo: T.J. Kirkpatrick for The Wall Street Journal</em></figcaption>
+</figure>
+
+The satellites broke into 2,300 pieces of high-speed shrapnel large enough to track. Some burned up in the atmosphere, but most are expected to orbit Earth for decades to come. It was the first time an active satellite was destroyed by an accidental impact with another satellite.
+<br><br>
+
+All told, Iridium has lost nine satellites in orbit over the years. The company declined to say how. “One moment they were communicating and being controlled and the next moment they weren’t,” said Iridium CEO Matt Desch. “They are now what are known as ‘rocks in space.’ ”
+<br><br>
+
+Iridium is replacing its entire global network with 72 more-advanced satellites. To avoid adding to space debris, it is de-orbiting each older satellite as it is replaced so that it burns up in the atmosphere.
+<br><br>
+
+“We are going to de-orbit all 66 satellites by late next year,” said Mr. Desch, adding that orbital operations are always precarious. “You are operating a bit on a high wire.”
+<br><br>
+
+</p>
+
+ <!----- keep story above ----->
+  </main>
+
+  <footer>Cooper Gant · 2026</footer>
+
+  <!----- SCROLL SCRIPT ----->
+  <script>
+    const steps = document.querySelectorAll('.step');
+    const graphic = document.querySelector('.graphic');
+    const label = document.getElementById('compare');
+
+    const watcher = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const d = entry.target.dataset;
+
+        steps.forEach(s => s.classList.toggle('active', s === entry.target));
+        graphic.style.setProperty('--scale', d.scale);
+        graphic.style.setProperty('--x', d.x + 'vw');
+        graphic.style.setProperty('--y', d.y + 'vh');
+        label.textContent = d.label || '';
+
+        document.querySelectorAll('.obj').forEach(o =>
+          o.classList.toggle('show', o.id === d.show));
+        graphic.classList.toggle('crash', d.crash === 'true');
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' }); // a step is "active" when it crosses mid-screen
+
+    steps.forEach(s => watcher.observe(s));
+  </script>
+</body>
+</html>
