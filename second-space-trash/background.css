@@ -1,31 +1,136 @@
-/* ---------- SPACE BACKGROUND (CSS stars, no image) ---------- */
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+:root {
+  /* ---- Color palette ---- */
+  --color-bg:        #000;      /* deep space */
+  --color-text:      #e6e6e6;   /* body copy */
+  --color-muted:     #aaa;      /* bylines, photo credits */
+  --color-accent:    #FB8B1E;   /* orange: debris, danger, emphasis */
+  --color-highlight: #4AF6C3;   /* teal: labels, captions, links */
+  --color-white:     #fff;
+  --color-panel:     rgba(0, 0, 0, .8);
+  --color-nav:       rgba(0, 0, 0, .9);
+  --glow-teal:       rgba(74, 246, 195, .25);
+  --shadow-deep:     rgba(0, 0, 0, .9);
+
+  /* ---- Fonts ---- */
+  --font-display: 'IBM Plex Mono', monospace;
+  --font-body:    'Open Sans', Arial, sans-serif;
+
+  /* ---- Type hierarchy ----
+     Headline  (h1)        clamp 2rem–4rem, Plex Mono 600
+     Pull quote            clamp 1.4rem–2rem, Plex Mono 600
+     Subhead   (h2)        clamp 1.3rem–1.6rem, Plex Mono 600
+     Dek / subhead         1.2rem, Open Sans
+     Body copy             1.1rem, Open Sans 400, line-height 1.8
+     Captions              .85rem, Open Sans
+     Labels / nav / byline .8rem–.95rem, Plex Mono */
+  --text-h1:      clamp(2rem, 6vw, 4rem);
+  --text-quote:   clamp(1.4rem, 3vw, 2rem);
+  --text-h2:      clamp(1.3rem, 2.5vw, 1.6rem);
+  --text-dek:     1.2rem;
+  --text-body:    1.1rem;
+  --text-label:   clamp(1rem, 2.5vw, 1.5rem);
+  --text-nav:     .95rem;
+  --text-caption: .85rem;
+  --text-small:   .75rem;
+  --line-body:    1.8;
+
+  /* ---- Spacing scale ---- */
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  24px;
+  --space-lg:  40px;
+  --space-xl:  64px;
+  --space-section: 10vh;
+
+  --nav-height: 56px;
+  --border-accent: 3px solid var(--color-accent);
+}
+
+/* =========================================================
+   SPACE BACKGROUND (CSS stars, no image)
+   ========================================================= */
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  color: #e6e6e6;
-  font-family: 'Open Sans', Arial, sans-serif;
-  background-color: #000;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
   background-image:
-    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 20px 30px, var(--color-white), transparent),
     radial-gradient(1px 1px at 90px 120px, #ddd, transparent),
-    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, var(--color-white), transparent),
     radial-gradient(1px 1px at 230px 190px, #bbb, transparent),
-    radial-gradient(2px 2px at 300px 90px, #fff, transparent);
+    radial-gradient(2px 2px at 300px 90px, var(--color-white), transparent);
   background-size: 340px 240px;
   background-attachment: fixed;
 }
 
-h1, .byline, .scroll-hint, #compare, .obj span { font-family: 'IBM Plex Mono', monospace; }
+h1, .byline, .scroll-hint, #compare, .obj span, .topnav { font-family: var(--font-display); }
 
-/* ---------- HERO ---------- */
-.hero { min-height: 100vh; padding: 10vh 6vw; text-align: center; box-sizing: border-box; }
+/* anchor targets land below the sticky nav */
+[id] { scroll-margin-top: var(--nav-height); }
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  min-height: var(--nav-height);
+  padding: var(--space-xs) var(--space-md);
+  box-sizing: border-box;
+  background: var(--color-nav);
+  border-bottom: 1px solid var(--color-accent);
+}
+
+.topnav a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-nav);
+  border-bottom: 2px solid transparent;
+  padding: 4px 0;
+  transition: color .2s, border-color .2s;
+}
+
+.topnav .brand { color: var(--color-accent); font-weight: 600; }
+
+.nav-links { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+
+.topnav a:hover,
+.topnav a:focus-visible {
+  color: var(--color-highlight);
+  border-bottom-color: var(--color-highlight);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero { min-height: 100vh; padding: var(--space-section) 6vw; text-align: center; box-sizing: border-box; }
 .hero-img { width: 100%; max-width: 900px; }
-.hero h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 30px 0 10px; }
-.dek { font-size: 1.2rem; color: #4AF6C3; }
-.byline { color: #aaa; }
-.scroll-hint { margin-top: 8vh; color: #FB8B1E; animation: bob 1.5s infinite; }
+.hero h1 { font-size: var(--text-h1); margin: 30px 0 10px; }
+.dek { font-size: var(--text-dek); color: var(--color-highlight); }
+.byline { color: var(--color-muted); }
+.scroll-hint { margin-top: 8vh; color: var(--color-accent); animation: bob 1.5s infinite; }
 @keyframes bob { 50% { transform: translateY(8px); } }
 
-/* ---------- SCROLLY ---------- */
+/* =========================================================
+   SCROLLY
+   ========================================================= */
 .scrolly { position: relative; }
 
 .graphic {
@@ -40,10 +145,10 @@ h1, .byline, .scroll-hint, #compare, .obj span { font-family: 'IBM Plex Mono', m
   position: absolute;
   left: calc(50% + var(--x));
   top: var(--y);
-  font-size: 24px;
+  font-size: var(--space-md);
   transform: translate(-50%, -50%) scale(var(--scale));
   transition: transform 1s ease, left 1.2s ease, top 1.2s ease;
-  filter: drop-shadow(0 0 6px #FB8B1E);
+  filter: drop-shadow(0 0 6px var(--color-accent));
   z-index: 3;
 }
 
@@ -55,7 +160,7 @@ h1, .byline, .scroll-hint, #compare, .obj span { font-family: 'IBM Plex Mono', m
   transition: opacity .6s;
   text-align: center;
 }
-.obj span { display: block; font-size: 12px; color: #4AF6C3; }
+.obj span { display: block; font-size: var(--text-small); color: var(--color-highlight); }
 .obj.show { opacity: 1; }
 
 #compare {
@@ -64,8 +169,19 @@ h1, .byline, .scroll-hint, #compare, .obj span { font-family: 'IBM Plex Mono', m
   transform: translateX(-50%);
   width: 90%;
   text-align: center;
-  color: #FB8B1E;
-  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--color-accent);
+  font-size: var(--text-label);
+}
+
+.scrolly-source {
+  position: absolute;
+  bottom: var(--space-xs); left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-small);
+  color: var(--color-muted);
 }
 
 .steps { position: relative; margin-top: -100vh; z-index: 5; }
@@ -74,19 +190,21 @@ h1, .byline, .scroll-hint, #compare, .obj span { font-family: 'IBM Plex Mono', m
   max-width: 360px;
   margin: 0 6vw;
   padding: 18px 22px;
-  background: rgba(0, 0, 0, .8);
-  border-left: 3px solid #FB8B1E;
+  background: var(--color-panel);
+  border-left: var(--border-accent);
   opacity: .35;
   transition: opacity .4s;
 }
 .step.active .card { opacity: 1; }
 .step:last-child { min-height: 150vh; }
-.card-img { width: 100%; margin-bottom: 10px; border: 2px solid #FB8B1E; }
+.card-img { width: 100%; margin-bottom: 10px; border: 2px solid var(--color-accent); }
 
-/* ---------- CRASH ---------- */
+/* =========================================================
+   CRASH
+   ========================================================= */
 .flash, .frags i { position: absolute; left: 50%; top: 55%; opacity: 0; pointer-events: none; }
-.flash { inset: 0; left: 0; top: 0; background: #fff; z-index: 4; }
-.frags i { color: #FB8B1E; font-style: normal; font-size: 20px; z-index: 4; }
+.flash { inset: 0; left: 0; top: 0; background: var(--color-white); z-index: 4; }
+.frags i { color: var(--color-accent); font-style: normal; font-size: 20px; z-index: 4; }
 
 .crash { animation: shake .5s 2; }
 .crash .flash { animation: flash .6s; }
@@ -103,39 +221,70 @@ h1, .byline, .scroll-hint, #compare, .obj span { font-family: 'IBM Plex Mono', m
   100% { opacity: .8; transform: translate(var(--dx), var(--dy)) rotate(540deg); }
 }
 
-/* ---------- STORY AFTER THE CRASH ---------- */
-.story { max-width: 680px; margin: 0 auto; padding: 10vh 16px; font-size: 1.1rem; line-height: 1.7; }
-.story figure { margin: 40px 0; }
+/* =========================================================
+   STORY (width comes from the Bootstrap grid columns)
+   ========================================================= */
+.story { padding-top: var(--space-section); padding-bottom: var(--space-section); font-size: var(--text-body); line-height: var(--line-body); }
+.story p { margin-bottom: 1.6em; }
+.story h2 {
+  margin: var(--space-xl) 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.story h2::before { content: "// "; color: var(--color-highlight); }
+.story h2:first-child { margin-top: 0; }
+.story figure { margin: var(--space-lg) 0; }
 .story img { width: 100%; }
-figcaption { font-size: .85rem; color: #4AF6C3; }
-figcaption em { font-style: italic; color: #aaa; }
-.story iframe { width: 100%; border: none; margin: 30px 0; }
-footer { text-align: center; padding: 30px; border-top: 1px solid #FB8B1E; color: #4AF6C3; }
+figcaption { font-size: var(--text-caption); color: var(--color-highlight); }
+figcaption em { font-style: italic; color: var(--color-muted); }
 
-/* ---------- SIDE PHOTOS ---------- */
+.story .chart { margin: 30px 0; clear: both; }
+.story iframe { width: 100%; border: none; display: block; }
+
+footer { clear: both; text-align: center; padding: 30px; border-top: 1px solid var(--color-accent); color: var(--color-highlight); }
+
+/* =========================================================
+   PULL QUOTES
+   ========================================================= */
+.pull-quote {
+  clear: both;
+  margin: var(--space-xl) 0;
+  padding: var(--space-md) 0 var(--space-md) var(--space-md);
+  border-left: var(--border-accent);
+  border-top: 1px solid var(--color-highlight);
+  border-bottom: 1px solid var(--color-highlight);
+  background: linear-gradient(90deg, rgba(251, 139, 30, .08), transparent 70%);
+}
+
+.pull-quote p {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-quote);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-accent);
+}
+
+.pull-quote p::before { content: "> "; color: var(--color-highlight); }
+
+.pull-quote footer {
+  padding: 0;
+  border: none;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--text-caption);
+  color: var(--color-highlight);
+}
+
+/* =========================================================
+   SIDE PHOTOS
+   ========================================================= */
 .story figure.float-right,
-.story figure.float-left { width: 40%; margin-top: 8px; margin-bottom: 20px; }
+.story figure.float-left { width: 40%; margin-top: var(--space-xs); margin-bottom: 20px; }
 .story figure.float-right { float: right; margin-left: 28px; margin-right: 0; }
 .story figure.float-left  { float: left;  margin-right: 28px; margin-left: 0; }
-
-@media (min-width: 1000px) {
-  .story figure.float-right { margin-right: -120px; }
-  .story figure.float-left  { margin-left: -120px; }
-}
-
-.story iframe, footer { clear: both; }
-
-/* ---------- PHONES ---------- */
-@media (max-width: 700px) {
-  .card { margin: 0 16px; max-width: none; }
-  .obj { font-size: 36px; }
-  .story figure.float-right,
-  .story figure.float-left { float: none; width: 100%; margin: 30px 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
 
 /* ---------- PHOTOS FLOATING IN SPACE ---------- */
 .story figure.float-right,
@@ -147,8 +296,8 @@ footer { text-align: center; padding: 30px; border-top: 1px solid #FB8B1E; color
 .story figure.float-right img,
 .story figure.float-left img {
   border-radius: 4px;
-  box-shadow: 0 0 25px rgba(74, 246, 195, .25),   /* soft teal glow */
-              0 20px 40px rgba(0, 0, 0, .9);      /* depth shadow */
+  box-shadow: 0 0 25px var(--glow-teal),          /* soft teal glow */
+              0 20px 40px var(--shadow-deep);     /* depth shadow */
 }
 
 @keyframes drift {
@@ -157,23 +306,42 @@ footer { text-align: center; padding: 30px; border-top: 1px solid #FB8B1E; color
   100% { transform: translateY(0)     rotate(-1.5deg); }
 }
 
-/* on phones, keep them still so the page reads easily */
-@media (max-width: 700px) {
+/* =========================================================
+   RESPONSIVE (Bootstrap breakpoints)
+   mobile <768 · tablet 768–991 · small desktop 992–1199 · large desktop ≥1200
+   ========================================================= */
+
+/* ---------- Mobile (<768px) ---------- */
+@media (max-width: 767.98px) {
+  .topnav { justify-content: center; }
+  .nav-links { gap: var(--space-sm); }
+  .card { margin: 0 var(--space-sm); max-width: none; }
+  .obj { font-size: 36px; }
   .story figure.float-right,
-  .story figure.float-left { animation: none; }
+  .story figure.float-left { float: none; width: 100%; margin: 30px 0; animation: none; }
+  .pull-quote { margin: var(--space-lg) 0; }
 }
 
-/* ---------- PHOTOS OUT IN THE MARGINS (wide screens) ---------- */
-@media (min-width: 1300px) {
+/* ---------- Tablet (768–991px): photos float at 40% inside the column ---------- */
+
+/* ---------- Small desktop (992–1199px): photos poke into the margins ---------- */
+@media (min-width: 992px) {
+  .story figure.float-right { margin-right: -120px; }
+  .story figure.float-left  { margin-left: -120px; }
+}
+
+/* ---------- Large desktop (≥1200px): photos sit out in the margins ---------- */
+@media (min-width: 1200px) {
   .story figure.float-right,
   .story figure.float-left {
-    width: 280px;
+    width: 240px;
     margin-top: 0;
   }
-  .story figure.float-right { margin-right: -320px; margin-left: 0; }
-  .story figure.float-left  { margin-left: -320px;  margin-right: 0; }
+  .story figure.float-right { margin-right: -280px; margin-left: 0; }
+  .story figure.float-left  { margin-left: -280px;  margin-right: 0; }
 }
 
-/* ---------- LESS CRAMPED TEXT ---------- */
-.story { line-height: 1.8; }
-.story p { margin-bottom: 1.6em; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
